@@ -1,0 +1,89 @@
+name: BDD UI tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# One run per branch at a time: the demo site is shared, so do not hammer it.
+concurrency:
+  group: bdd-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Typecheck + smoke (chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BROWSER: chromium
+      HEADLESS: 'true'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Smoke tests
+        run: npm run test:smoke
+
+      - name: Build HTML report
+        if: always()
+        run: npm run report
+
+      - name: Upload smoke report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-report
+          path: reports/
+          retention-days: 14
+
+  regression:
+    name: Regression (chromium)
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BROWSER: chromium
+      HEADLESS: 'true'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Regression tests
+        run: npm run test:regression
+
+      - name: Build HTML report
+        if: always()
+        run: npm run report
+
+      - name: Upload regression report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: regression-report
+          path: reports/
+          retention-days: 14

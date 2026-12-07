@@ -1,0 +1,29 @@
+{
+  "name": "orangehrm-playwright-bdd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BDD UI test automation for the OrangeHRM open-source demo with Playwright, Cucumber and TypeScript",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "cucumber-js",
+    "test:smoke": "cucumber-js --profile smoke",
+    "test:regression": "cucumber-js --profile regression",
+    "test:parallel": "cucumber-js --profile parallel",
+    "report": "tsx scripts/generate-report.mts",
+    "typecheck": "tsc --noEmit",
+    "clean": "tsx scripts/clean-reports.mts"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "13.3.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "dotenv": "18.0.10",
+    "multiple-cucumber-html-reporter": "4.7.1",
+    "playwright": "1.65.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
