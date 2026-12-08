@@ -253,16 +253,3 @@ npm run typecheck
 If the scenario creates data, register it in the World (`this.trackEmployee(empNumber)` in `world.ts`) so the
 `After` hook removes it.
 
-## Resume-ready bullet points
-
-- Built a BDD UI automation framework with **Cucumber (Gherkin), Playwright and TypeScript**: 22 scenarios over 7 features
-  of the OrangeHRM web app, organised with page objects and reusable components.
-- Designed tests for a **shared, periodically reset demo environment**: unique generated data per scenario, assertions only
-  on own data, API-based set-up and guaranteed clean-up in `After` hooks.
-- Cut test set-up time and flakiness by creating preconditions through the **REST API** while verifying behaviour through the UI.
-- Added **tag-based execution** (smoke / regression / per feature), 2-worker **parallel runs**, multi-browser support
-  (Chromium, Firefox, WebKit) and configuration through environment variables.
-- Produced **HTML reports** with failure screenshots, **Playwright traces** and optional video; metadata is set
-  explicitly so reports contain no machine details.
-- Set up a **GitHub Actions** pipeline: strict TypeScript typecheck, smoke gate, then regression, with report artifacts and a retry on CI.
-- Kept the code interview-friendly: strict typing, no selectors in steps, no fixed sleeps and a small dependency list.
